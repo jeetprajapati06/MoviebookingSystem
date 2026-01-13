@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details - CinemaBook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f0f0f;
+            color: #fff;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+            transform: translateY(-2px);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            min-height: calc(100vh - 200px);
+        }
+
+        .movie-header {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.1);
+        }
+
+        .movie-poster {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .movie-poster img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .rating-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ffd700;
+            color: #000;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .movie-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .movie-title {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .movie-meta {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .meta-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .meta-value {
+            font-size: 16px;
+            color: #ffd700;
+            font-weight: 600;
+        }
+
+        .genre-tags {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .genre-tag {
+            background: rgba(102, 126, 234, 0.3);
+            color: #67d5ff;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            border: 1px solid #67d5ff;
+        }
+
+        .synopsis {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            color: #ddd;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .additional-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .info-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.1);
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #ffd700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cast-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .cast-member {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cast-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .cast-info {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .cast-name {
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .cast-role {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .rating-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .rating-display {
+            display: flex;
+            align-items: flex-end;
+            gap: 15px;
+        }
+
+        .rating-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 5px;
+        }
+
+        .star {
+            color: #ffd700;
+            font-size: 16px;
+        }
+
+        .rating-count {
+            font-size: 13px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .showtimes-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.1);
+        }
+
+        .showtimes-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #ffd700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theater-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .theater-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .theater-address {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 15px;
+        }
+
+        .showtimes-list {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .showtime-btn {
+            background: rgba(102, 126, 234, 0.3);
+            color: #67d5ff;
+            border: 1px solid #67d5ff;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        .showtime-btn:hover {
+            background: rgba(102, 126, 234, 0.6);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        footer {
+            background: #1a1a1a;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            color: #999;
+            border-top: 1px solid #333;
+        }
+
+        @media (max-width: 768px) {
+            .movie-header {
+                grid-template-columns: 1fr;
+            }
+
+            .movie-title {
+                font-size: 28px;
+            }
+
+            .movie-poster img {
+                height: 300px;
+            }
+
+            .additional-info {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo"><i class="fas fa-film"></i> CinemaBook</div>
+            <ul>
+                <li><a href="user-dashboard.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Movie Header Section -->
+        <div class="movie-header">
+            <div class="movie-poster">
+                <img src="<%= movie.poster %>" alt="<%= movie.title %>">
+                <div class="rating-badge">
+                    <i class="fas fa-star"></i>
+                    <%= movie.rating %>/10
+                </div>
+            </div>
+
+            <div class="movie-info">
+                <h1 class="movie-title">
+                    <%= movie.title %>
+                </h1>
+
+                <div class="movie-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Release Year</span>
+                        <span class="meta-value">
+                            <%= movie.releaseYear %>
+                        </span>
+                    </div>
+
+                    <div class="meta-item">
+                        <span class="meta-label">Duration</span>
+                        <span class="meta-value">
+                            <%= movie.duration %>
+                        </span>
+                    </div>
+
+                    <div class="meta-item">
+                        <span class="meta-label">Language</span>
+                        <span class="meta-value">
+                            <%= movie.language %>
+                        </span>
+                    </div>
+
+                    <div class="meta-item">
+                        <span class="meta-label">Rating</span>
+                        <span class="meta-value">
+                            <%= movie.rating %>/10
+                        </span>
+                    </div>
+                </div>
+
+
+                <div class="genre-tags">
+                    <% movie.genre.forEach(g=> { %>
+                        <span class="genre-tag">
+                            <%= g %>
+                        </span>
+                        <% }) %>
+                </div>
+
+
+                <div class="synopsis">
+                    <strong>Synopsis:</strong><br><br>
+                    <%= movie.description %>
+                </div>
+
+
+                <div class="action-buttons">
+                    <a href="/movie/<%= movie._id %>/seats" class="btn btn-primary">
+                        <i class="fas fa-ticket-alt"></i> Book Ticket
+                    </a>
+
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-heart"></i> Add to Favorites
+                    </button>
+                    <a href="/userdashboard" class="btn btn-secondary">
+                        ⬅ Back to Dashboard
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Info Section -->
+        <div class="additional-info">
+            <div class="info-section">
+                <div class="section-title">
+                    <i class="fas fa-users"></i> Cast & Crew
+                </div>
+                <div class="cast-list">
+                    <div class="cast-member">
+                        <div class="cast-avatar">LC</div>
+                        <div class="cast-info">
+                            <div class="cast-name">Leonardo DiCaprio</div>
+                            <div class="cast-role">Dom Cobb</div>
+                        </div>
+                    </div>
+                    <div class="cast-member">
+                        <div class="cast-avatar">JH</div>
+                        <div class="cast-info">
+                            <div class="cast-name">Joseph Gordon-Levitt</div>
+                            <div class="cast-role">Arthur</div>
+                        </div>
+                    </div>
+                    <div class="cast-member">
+                        <div class="cast-avatar">EC</div>
+                        <div class="cast-info">
+                            <div class="cast-name">Ellen Page</div>
+                            <div class="cast-role">Ariadne</div>
+                        </div>
+                    </div>
+                    <div class="cast-member">
+                        <div class="cast-avatar">CB</div>
+                        <div class="cast-info">
+                            <div class="cast-name">Christopher Nolan</div>
+                            <div class="cast-role">Director</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="section-title">
+                    <i class="fas fa-star"></i> Ratings & Reviews
+                </div>
+                <div class="rating-section">
+                    <div class="rating-display">
+                        <div class="rating-number">8.8</div>
+                        <div>
+                            <div class="rating-stars">
+                                <span class="star"><i class="fas fa-star"></i></span>
+                                <span class="star"><i class="fas fa-star"></i></span>
+                                <span class="star"><i class="fas fa-star"></i></span>
+                                <span class="star"><i class="fas fa-star"></i></span>
+                                <span class="star"><i class="fas fa-star-half-alt"></i></span>
+                            </div>
+                            <div class="rating-count">Based on 2,847,291 ratings</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" style="margin-top: 15px; width: 100%; justify-content: center;">
+                        <i class="fas fa-comment"></i> Read Reviews
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Showtimes Section -->
+        <div class="showtimes-section">
+            <div class="showtimes-title">
+                <i class="fas fa-clock"></i> Select Theater & Showtime
+            </div>
+
+            <div class="theater-card">
+                <div class="theater-name">
+                    <i class="fas fa-building"></i> PVR Cinemas - Downtown
+                </div>
+                <div class="theater-address">123 Main Street, City Center</div>
+                <div class="showtimes-list">
+                    <button class="showtime-btn">10:00 AM</button>
+                    <button class="showtime-btn">1:30 PM</button>
+                    <button class="showtime-btn">5:00 PM</button>
+                    <button class="showtime-btn">8:00 PM</button>
+                    <button class="showtime-btn">11:00 PM</button>
+                </div>
+            </div>
+
+            <div class="theater-card">
+                <div class="theater-name">
+                    <i class="fas fa-building"></i> IMAX Cinema - Mall
+                </div>
+                <div class="theater-address">456 Shopping Mall, North Avenue</div>
+                <div class="showtimes-list">
+                    <button class="showtime-btn">12:00 PM</button>
+                    <button class="showtime-btn">3:30 PM</button>
+                    <button class="showtime-btn">6:30 PM</button>
+                    <button class="showtime-btn">9:00 PM</button>
+                </div>
+            </div>
+
+            <div class="theater-card">
+                <div class="theater-name">
+                    <i class="fas fa-building"></i> Multiplex Deluxe - Uptown
+                </div>
+                <div class="theater-address">789 Premium Plaza, Elite District</div>
+                <div class="showtimes-list">
+                    <button class="showtime-btn">11:00 AM</button>
+                    <button class="showtime-btn">2:00 PM</button>
+                    <button class="showtime-btn">4:30 PM</button>
+                    <button class="showtime-btn">7:30 PM</button>
+                    <button class="showtime-btn">10:00 PM</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 CinemaBook. All rights reserved. | <a href="#" style="color: #667eea;">Privacy Policy</a> | <a
+                href="#" style="color: #667eea;">Terms & Conditions</a></p>
+    </footer>
+
+</body>
+
+</html>

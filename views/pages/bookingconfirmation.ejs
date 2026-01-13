@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation - Movie Booking System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ffd700;
+        }
+
+        main {
+            padding-top: 80px;
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-bottom: 2rem;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            padding: 0 2rem;
+        }
+
+        .confirmation-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .confirmation-icon {
+            font-size: 4rem;
+            color: #28a745;
+            margin-bottom: 1rem;
+            animation: scaleIn 0.6s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .confirmation-card>p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .booking-details {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+            border-left: 4px solid #667eea;
+        }
+
+        .detail-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e1e5e9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .detail-value {
+            color: #333;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .ticket-qr {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e1e5e9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .qr-code {
+            width: 150px;
+            height: 150px;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .qr-code i {
+            font-size: 4rem;
+            color: #667eea;
+        }
+
+        .ticket-id {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .booking-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn.secondary {
+            background: #6c757d;
+            flex: 0 1 auto;
+            min-width: auto;
+        }
+
+        .btn.secondary:hover {
+            background: #5a6268;
+        }
+
+        .summary-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .summary-box .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .confirmation-card {
+                padding: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .confirmation-icon {
+                font-size: 3rem;
+            }
+
+            .detail-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .booking-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                flex: none;
+            }
+
+            .summary-box .price {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo">CinemaBook</div>
+            <ul>
+                <li><a href="user-dashboard.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="confirmation-card">
+                <div class="confirmation-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Booking Confirmed!</h2>
+                <p>Your movie tickets have been booked successfully.</p>
+
+                <div class="summary-box">
+                    <div>Total Amount Payable</div>
+                    <div class="price" id="totalAmount">₹0</div>
+                </div>
+
+                <div class="booking-details" id="bookingDetails">
+                    <div class="detail-item">
+                        <span class="detail-label"><i class="fas fa-film"></i> Movie</span>
+                        <span class="detail-value" id="movieTitle">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label"><i class="fas fa-clock"></i> Show Time</span>
+                        <span class="detail-value" id="showTime">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label"><i class="fas fa-chair"></i> Seats</span>
+                        <span class="detail-value" id="selectedSeats">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label"><i class="fas fa-users"></i> Number of Seats</span>
+                        <span class="detail-value" id="seatCount">0</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label"><i class="fas fa-tag"></i> Price per Seat</span>
+                        <span class="detail-value">₹250</span>
+                    </div>
+
+                    <div class="ticket-qr">
+                        <div class="qr-code">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <div class="ticket-id">
+                            Booking ID: <strong id="bookingId">BK-000000</strong>
+                        </div>
+                        <div style="color: #666; font-size: 0.85rem;">
+                            Show this QR code at the counter
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-actions">
+                    <button class="btn" onclick="downloadTicket()">
+                        <i class="fas fa-download"></i> Download Ticket
+                    </button>
+                    <button class="btn secondary" onclick="window.location.href='user-dashboard.html'">
+                        <i class="fas fa-home"></i> Back to Home
+                    </button>
+                </div>
+
+                <div class="status-badge">
+                    <i class="fas fa-check-circle"></i> Payment Successful
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function generateBookingId() {
+            return 'BK-' + Math.floor(Math.random() * 1000000).toString().padStart(6, '0');
+        }
+
+        function loadBookingDetails() {
+            const bookingData = JSON.parse(localStorage.getItem('bookingData'));
+
+            if (!bookingData) {
+                alert('No booking data found. Redirecting to home...');
+                window.location.href = 'user-dashboard.html';
+                return;
+            }
+            document.getElementById('movieTitle').textContent = bookingData.movie?.title || 'N/A';
+            document.getElementById('showTime').textContent = bookingData.movie?.time || 'N/A';
+            document.getElementById('selectedSeats').textContent = bookingData.seats.join(', ');
+            document.getElementById('seatCount').textContent = bookingData.seats.length;
+            document.getElementById('totalAmount').textContent = '₹' + bookingData.totalPrice;
+            document.getElementById('bookingId').textContent = generateBookingId();
+        }
+
+        function downloadTicket() {
+            const bookingData = JSON.parse(localStorage.getItem('bookingData'));
+            const bookingId = document.getElementById('bookingId').textContent;
+
+            let ticketContent = `
+CINEMABOOK - MOVIE TICKET
+================================
+Booking ID: ${bookingId}
+Date: ${new Date().toLocaleDateString()}
+
+MOVIE DETAILS:
+Movie: ${bookingData.movie?.title || 'N/A'}
+Show Time: ${bookingData.movie?.time || 'N/A'}
+Seats: ${bookingData.seats.join(', ')}
+
+PRICING:
+Number of Seats: ${bookingData.seats.length}
+Price per Seat: ₹250
+Total Amount: ₹${bookingData.totalPrice}
+
+Status: CONFIRMED ✓
+
+Please show this ticket at the cinema counter.
+================================
+            `;
+
+            const element = document.createElement('a');
+            element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(ticketContent));
+            element.setAttribute('download', `ticket_${bookingId}.txt`);
+            element.style.display = 'none';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+
+        window.addEventListener('DOMContentLoaded', loadBookingDetails);
+    </script>
+</body>
+
+</html>

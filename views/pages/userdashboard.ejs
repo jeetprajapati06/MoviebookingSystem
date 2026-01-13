@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Movie Booking System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo">CinemaBook</div>
+            <ul>
+                <li><a href="user-dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                </li>
+                <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h2><i class="fas fa-tachometer-alt"></i> User Dashboard</h2>
+            <p>Welcome back, Movie Lover!</p>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <i class="fas fa-ticket-alt"></i>
+                    <h3>5</h3>
+                    <p>Bookings Made</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-star"></i>
+                    <h3>4.8</h3>
+                    <p>Average Rating</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>2</h3>
+                    <p>Upcoming Shows</p>
+                </div>
+            </div>
+            <div class="search-filter">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search movies..." id="movieSearch">
+                </div>
+                <div class="filters">
+                    <select id="genreFilter">
+                        <option value="">All Genres</option>
+                        <option value="Action">Action</option>
+                        <option value="Sci-Fi">Sci-Fi</option>
+                        <option value="Crime">Crime</option>
+                        <option value="Thriller">Thriller</option>
+                        <option value="Adventure">Adventure</option>
+                        <option value="Drama">Drama</option>
+                    </select>
+                    <select id="languageFilter">
+                        <option value="">All Languages</option>
+                        <option value="English">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Tamil">Tamil</option>
+                    </select>
+                </div>
+            </div>
+            <h3>Available Movies</h3>
+            <div class="movies-grid" id="moviesGrid">
+
+
+                <% movies.forEach((movie)=> { %>
+                    <div class="movie-card" data-genre="<%= movie.genre %>" data-language="<%= movie.language %>">
+                        <img src="<%= movie.poster%>" alt="<%= movie.title %>">
+                        <h3>
+                            <%= movie.title %>
+                        </h3>
+                        <p>
+                            <%= movie.genre %> | <%= movie.duration %> | <%= movie.language %>
+                        </p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <%= movie.rating %>
+                        </div>
+                        <a href="/movie/<%= movie._id %>" class="btn book-btn">
+                            <i class="fas fa-ticket-alt"></i> Book Now
+                        </a>
+
+
+                    </div>
+                    <% }); %>
+
+
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>
+<!-- <div class="movie-card" data-genre="Action,Sci-Fi" data-language="English">
+                    <img src="https://via.placeholder.com/200x300?text=Avengers+Endgame" alt="Avengers: Endgame">
+                    <h3>Avengers: Endgame</h3>
+                    <p>Action, Sci-Fi | 3h 1m | English</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i> 9.2
+                    </div>
+                    <button class="btn book-btn" onclick="viewMovieDetails('Avengers: Endgame')"><i class="fas fa-ticket-alt"></i> Book Now</button>
+                </div>
+                <div class="movie-card" data-genre="Action,Crime" data-language="English">
+                    <img src="https://via.placeholder.com/200x300?text=The+Dark+Knight" alt="The Dark Knight">
+                    <h3>The Dark Knight</h3>
+                    <p>Action, Crime | 2h 32m | English</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i> 9.0
+                    </div>
+                    <button class="btn book-btn" onclick="viewMovieDetails('The Dark Knight')"><i class="fas fa-ticket-alt"></i> Book Now</button>
+                </div>
+                <div class="movie-card" data-genre="Sci-Fi,Thriller" data-language="English">
+                    <img src="https://via.placeholder.com/200x300?text=Inception" alt="Inception">
+                    <h3>Inception</h3>
+                    <p>Sci-Fi, Thriller | 2h 28m | English</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i> 8.8
+                    </div>
+                    <button class="btn book-btn" onclick="viewMovieDetails('Inception')"><i class="fas fa-ticket-alt"></i> Book Now</button>
+                </div>
+                <div class="movie-card" data-genre="Adventure,Drama,Sci-Fi" data-language="English">
+                    <img src="https://via.placeholder.com/200x300?text=Interstellar" alt="Interstellar">
+                    <h3>Interstellar</h3>
+                    <p>Adventure, Drama, Sci-Fi | 2h 49m | English</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i> 8.6
+                    </div>
+                    <button class="btn book-btn" onclick="viewMovieDetails('Interstellar')"><i class="fas fa-ticket-alt"></i> Book Now</button>
+                </div>
+                <div class="movie-card" data-genre="Action,Adventure" data-language="Hindi">
+                    <img src="https://via.placeholder.com/200x300?text=Brahm%C4%81stra" alt="Brahmāstra">
+                    <h3>Brahmāstra</h3>
+                    <p>Action, Adventure | 2h 47m | Hindi</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i> 7.5
+                    </div>
+                    <button class="btn book-btn" onclick="viewMovieDetails('Brahmāstra')"><i class="fas fa-ticket-alt"></i> Book Now</button>
+                </div>
+                <div class="movie-card" data-genre="Drama" data-language="Tamil">
+                    <img src="https://via.placeholder.com/200x300?text=Nayakan" alt="Nayakan">
+                    <h3>Nayakan</h3>
+                    <p>Drama | 2h 25m | Tamil</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i> 8.7
+                    </div>
+                    <button class="btn book-btn" onclick="viewMovieDetails('Nayakan')"><i class="fas fa-ticket-alt"></i> Book Now</button>
+                </div> -->
